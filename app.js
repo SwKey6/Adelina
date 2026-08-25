@@ -65,7 +65,7 @@ function setAttendanceState(value) {
   });
 }
 
-guestForm.elements.attendance.forEach((radio) => {
+guestForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
   radio.addEventListener("change", (event) => setAttendanceState(event.target.value));
 });
 
@@ -167,14 +167,14 @@ guestForm.addEventListener("submit", async (event) => {
   if (isAttending && !data.get("guestCount")) {
     formStatus.textContent = "Пожалуйста, укажите количество гостей.";
     formStatus.classList.add("is-error");
-    guestForm.elements.guestCount[0].focus();
+    guestForm.querySelector('input[name="guestCount"]').focus();
     return;
   }
 
   if (isAttending && !data.get("hotMeal")) {
     formStatus.textContent = "Пожалуйста, выберите горячее блюдо.";
     formStatus.classList.add("is-error");
-    guestForm.elements.hotMeal[0].focus();
+    guestForm.querySelector('input[name="hotMeal"]').focus();
     return;
   }
 
@@ -205,8 +205,9 @@ guestForm.addEventListener("submit", async (event) => {
     formStatus.textContent = sentToSupabase
       ? "Спасибо! Ваш ответ отправлен ♡"
       : "Спасибо! Ответ сохранён на этом устройстве ♡";
-  } catch {
-    formStatus.textContent = "Не удалось отправить ответ. Он сохранён на этом устройстве — попробуйте ещё раз позже.";
+  } catch (error) {
+    console.error("Supabase submission failed:", error);
+    formStatus.textContent = `Не удалось отправить ответ. Он сохранён на этом устройстве. Причина: ${error.message || "неизвестная ошибка"}.`;
     formStatus.classList.add("is-error");
   } finally {
     submitButton.disabled = false;
