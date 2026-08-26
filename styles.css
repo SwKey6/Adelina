@@ -84,6 +84,9 @@ main.is-visible { opacity: 1; }
 
 .location { min-height: 720px; display: grid; place-items: center; color: #fff; background: linear-gradient(90deg, rgba(18,15,13,.8), rgba(18,15,13,.35)), url("c584308d-289c-4b76-8e51-75b45c1310e8.jpeg") center 52% / cover no-repeat fixed; }
 .location__card { margin-right: auto; width: min(100%, 600px); padding: clamp(36px, 6vw, 72px); background: rgba(21,17,14,.82); backdrop-filter: blur(12px); }
+.location__photo { display: block; width: 100%; aspect-ratio: 768 / 504; margin: -12px 0 34px; object-fit: cover; }
+.location__venue { margin: -10px 0 24px; color: rgba(255,255,255,.76); font: 18px/1.45 var(--serif); }
+.location__venue strong { color: #fff; font-size: 26px; font-weight: 400; }
 .location address { margin: 0 0 34px; font: normal 20px/1.7 var(--serif); color: rgba(255,255,255,.76); }
 .outline-button { display: inline-block; color: inherit; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 15px 24px; text-decoration: none; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; transition: background .2s, color .2s; }
 .outline-button:hover { background: white; color: var(--ink); }
