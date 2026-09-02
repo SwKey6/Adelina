@@ -301,9 +301,41 @@ async function renderDashboard() {
           <dt>Безалкогольное</dt><dd>${escapeHtml(item.softDrinks?.join(", ") || "—")}</dd>
           <dt>Пожелание</dt><dd>${escapeHtml(item.wish || "—")}</dd>
         </dl>
+        <div class="response-card__actions">
+          <button class="small-button small-button--danger" type="button" data-delete-response="${escapeHtml(item.id)}">Удалить заявку</button>
+        </div>
       </article>`;
   }).join("");
 }
+
+document.querySelector("#responsesList").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-delete-response]");
+  if (!button) return;
+
+  const id = button.dataset.deleteResponse;
+  const response = dashboardResponses.find((item) => item.id === id);
+  const name = response?.name || "эту заявку";
+  if (!confirm(`Удалить заявку «${name}»? Это действие нельзя отменить.`)) return;
+
+  button.disabled = true;
+  button.textContent = "Удаляю…";
+
+  try {
+    if (HAS_SUPABASE) {
+      await supabaseRequest("rpc/delete_rsvp", {
+        method: "POST",
+        body: JSON.stringify({ p_id: id, p_password: ADMIN_PASSWORD }),
+      });
+    }
+
+    saveLocalResponses(readLocalResponses().filter((item) => item.id !== id));
+    await renderDashboard();
+  } catch (error) {
+    alert(`Не удалось удалить заявку: ${error.message || "неизвестная ошибка"}.`);
+    button.disabled = false;
+    button.textContent = "Удалить заявку";
+  }
+});
 
 document.querySelector("#exportCsv").addEventListener("click", () => {
   const responses = dashboardResponses;

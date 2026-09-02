@@ -148,6 +148,8 @@ footer span { margin-top: 20px; text-transform: uppercase; letter-spacing: .2em;
 .response-card dl { display: grid; grid-template-columns: 170px 1fr; margin: 0; font-size: 13px; line-height: 1.6; }
 .response-card dt { color: #776d65; }
 .response-card dd { margin: 0; }
+.response-card__actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+.response-card__actions .small-button:disabled { cursor: wait; opacity: .6; }
 .empty-state { padding: 60px 20px; border: 1px dashed #baaea4; text-align: center; color: #766b63; }
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
